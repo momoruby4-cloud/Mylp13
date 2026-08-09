@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Low, Live Spacious — Japanese Floor Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F2EEE3;
+    --stone:#E6DECB;
+    --walnut:#4A3B2E;
+    --walnut-deep:#2E241C;
+    --indigo:#3E4E5C;
+    --indigo-soft:#6C8194;
+    --ink:#241E18;
+    --line:#D8CCB2;
+    --white:#FBF9F2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Shippori Mincho', serif;}
+  a{color:inherit;}
+  img,svg{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- signature grain divider (tatami-ratio grid) ---------- */
+  .grain{
+    width:100%; height:20px;
+    background-color:var(--stone);
+    background-image:
+      repeating-linear-gradient(90deg, var(--indigo) 0 2px, transparent 2px 64px),
+      repeating-linear-gradient(90deg, transparent 0 32px, rgba(62,78,92,.35) 32px 34px, transparent 34px 64px);
+    opacity:.9;
+  }
+  .grain.dark{
+    background-color:var(--walnut-deep);
+    background-image:
+      repeating-linear-gradient(90deg, var(--indigo-soft) 0 2px, transparent 2px 64px),
+      repeating-linear-gradient(90deg, transparent 0 32px, rgba(255,255,255,.06) 32px 34px, transparent 34px 64px);
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,238,227,.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1120px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Shippori Mincho', serif;
+    font-size:1.1rem; font-weight:700; color:var(--walnut-deep);
+  }
+  .brand .mark{
+    width:24px; height:24px; border-radius:2px;
+    background: repeating-linear-gradient(90deg, var(--indigo) 0 2px, transparent 2px 8px), var(--walnut);
+  }
+  .nav-links{ display:flex; gap:28px; font-family:'Inter',sans-serif; font-size:.82rem; font-weight:500; color:var(--walnut); }
+  .nav-links a{ text-decoration:none; opacity:.75; }
+  .nav-links a:hover{ opacity:1; }
+  @media (max-width:720px){ .nav-links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--walnut-deep);
+    color:var(--cream);
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items:stretch;
+    min-height:620px;
+  }
+  .hero-copy{
+    padding:90px 56px 90px 32px;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+  }
+  .hero-copy::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 3px, transparent 3px 40px);
+    pointer-events:none;
+  }
+  .hero-visual{
+    position:relative;
+    overflow:hidden;
+    min-height:340px;
+    min-width:0;
+    background:var(--stone);
+  }
+  .hero-visual img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .hero-visual::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(46,36,28,.35), transparent 30%);
+  }
+  .hero-inner{ position:relative; max-width:520px; z-index:1;}
+  @media (max-width:880px){
+    .hero{ grid-template-columns:1fr; min-height:auto;}
+    .hero-copy{ padding:64px 24px 48px;}
+    .hero-visual{ min-height:320px; order:-1;}
+  }
+  .eyebrow{
+    font-family:'Inter',sans-serif; font-size:.72rem; font-weight:600;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--indigo-soft);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"— "; opacity:.6;}
+  h1{
+    font-family:'Shippori Mincho', serif;
+    font-size:3.1rem; line-height:1.2; font-weight:700;
+    margin-bottom:24px;
+  }
+  h1 em{ font-style:normal; color:var(--indigo-soft);}
+  .hero-sub{
+    font-size:1.05rem; color:#D9D2C2; max-width:520px; margin-bottom:44px;
+  }
+  .rating-strip{
+    display:flex; gap:36px; flex-wrap:wrap;
+  }
+  .rating-chip{ display:flex; flex-direction:column; gap:4px;}
+  .rating-chip .stars{ color:var(--indigo-soft); font-size:.95rem; letter-spacing:1px;}
+  .rating-chip .label{ font-family:'Inter',sans-serif; font-size:.75rem; color:#B8B0A0;}
+  .rating-chip .label b{ color:var(--cream); font-weight:600;}
+
+  /* ---------- philosophy ---------- */
+  .philosophy{
+    padding:100px 0;
+  }
+  .phil-inner{
+    display:grid; grid-template-columns: .9fr 1.1fr; gap:64px; align-items:center;
+  }
+  .phil-mark{
+    aspect-ratio:1/1;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .phil-mark::before{
+    content:"間";
+    font-family:'Shippori Mincho', serif;
+    font-size:9rem; color:var(--walnut); opacity:.15;
+  }
+  .section-label{
+    font-family:'Inter',sans-serif; font-size:.72rem; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--indigo);
+    margin-bottom:16px;
+  }
+  .phil-text h2{
+    font-family:'Shippori Mincho', serif; font-size:2rem; color:var(--walnut-deep);
+    margin-bottom:22px; line-height:1.35;
+  }
+  .phil-text p{ font-size:1rem; color:#4E4436; max-width:480px; margin-bottom:16px;}
+
+  /* ---------- collection ---------- */
+  .collection{ padding:20px 0 100px; }
+  .section-head{ max-width:600px; margin-bottom:52px;}
+  .section-head h2{ font-family:'Shippori Mincho', serif; font-size:2.1rem; color:var(--walnut-deep); font-weight:700;}
+
+  .product-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .product-card{
+    background:var(--white);
+    display:flex; flex-direction:column;
+    min-width:0;
+  }
+  .product-visual{
+    aspect-ratio:1/1;
+    background:var(--stone);
+    display:flex; align-items:center; justify-content:center;
+    padding:36px;
+  }
+  .product-visual img{ width:100%; height:100%; object-fit:contain; }
+  .product-body{ padding:26px 26px 30px; display:flex; flex-direction:column; gap:12px; flex:1;}
+  .product-name{ font-family:'Shippori Mincho', serif; font-size:1.15rem; color:var(--walnut-deep); line-height:1.3;}
+  .product-rating{ display:flex; align-items:center; gap:8px; font-family:'Inter',sans-serif; font-size:.78rem; color:#79705F;}
+  .product-rating .stars{ color:var(--indigo); letter-spacing:1px;}
+  .product-price{ font-family:'Inter',sans-serif; font-size:1.05rem; font-weight:600; color:var(--walnut-deep); margin-top:auto;}
+  .product-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter',sans-serif; font-size:.82rem; font-weight:600;
+    background:var(--walnut); color:var(--white);
+    padding:13px 20px; border-radius:2px; text-decoration:none;
+    margin-top:14px;
+    transition:background .2s ease;
+  }
+  .product-cta:hover{ background:var(--walnut-deep);}
+
+  @media (max-width: 880px){
+    .product-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- how it fits together ---------- */
+  .together{
+    background:var(--indigo); color:var(--cream);
+    padding:96px 0;
+  }
+  .together .section-label{ color:#AEC0CC;}
+  .together h2{
+    font-family:'Shippori Mincho', serif; font-size:2rem; margin-bottom:44px; max-width:520px;
+  }
+  .steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
+  }
+  .step{ border-top:1px solid rgba(255,255,255,.25); padding-top:20px;}
+  .step .num{ font-family:'Inter',sans-serif; font-size:.75rem; color:#AEC0CC; margin-bottom:10px;}
+  .step h3{ font-family:'Shippori Mincho', serif; font-size:1.15rem; margin-bottom:10px;}
+  .step p{ font-size:.92rem; color:#DCE3E7;}
+  @media (max-width:880px){ .steps{ grid-template-columns:1fr; } }
+
+  /* ---------- review ---------- */
+  .review{ padding:96px 0; text-align:center; background:var(--stone);}
+  .review blockquote{
+    font-family:'Shippori Mincho', serif; font-size:1.6rem; color:var(--walnut-deep);
+    max-width:680px; margin:0 auto 24px; line-height:1.5;
+  }
+  .review .stars{ color:var(--indigo); font-size:1.1rem; margin-bottom:18px; display:inline-block; letter-spacing:2px;}
+  .review-meta{ font-family:'Inter',sans-serif; font-size:.8rem; color:#79705F;}
+
+  /* ---------- final ---------- */
+  .final{ padding:110px 0 120px; text-align:center; background:var(--walnut-deep); color:var(--cream); position:relative; overflow:hidden;}
+  .final::before{
+    content:""; position:absolute; inset:0;
+    background-image: repeating-linear-gradient(90deg, rgba(108,129,148,.2) 0 2px, transparent 2px 64px);
+  }
+  .final-inner{ position:relative; }
+  .final h2{ font-family:'Shippori Mincho', serif; font-size:2.3rem; margin-bottom:18px;}
+  .final p{ color:#D9D2C2; margin-bottom:36px; max-width:480px; margin-left:auto; margin-right:auto;}
+  .final-ctas{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .final-ctas a{
+    font-family:'Inter',sans-serif; font-size:.85rem; font-weight:600;
+    border:1px solid rgba(255,255,255,.3);
+    color:var(--cream); padding:13px 22px; border-radius:2px; text-decoration:none;
+    transition:background .2s ease;
+  }
+  .final-ctas a:hover{ background:rgba(255,255,255,.08);}
+  .final-ctas a.primary{ background:var(--indigo-soft); border-color:var(--indigo-soft); color:var(--walnut-deep); font-weight:700;}
+
+  footer{
+    background:var(--walnut-deep); color:#8A8272;
+    padding:26px 0; text-align:center; font-size:.68rem;
+    font-family:'Inter',sans-serif;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+
+  @media (max-width: 880px){
+    h1{ font-size:2.3rem;}
+    .phil-inner{ grid-template-columns:1fr; gap:40px;}
+    .wrap{ padding:0 22px;}
+    nav{ padding:16px 22px;}
+    .hero{ padding:72px 0 64px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand"><span class="mark"></span>Floor Living</div>
+    <div class="nav-links">
+      <a href="#collection">The Collection</a>
+      <a href="#together">How It Fits</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="wrap hero-inner" style="padding:0;">
+      <div class="eyebrow">Made in Japan · Floor-Level Living</div>
+      <h1>Sleep low.<br>Live <em>spacious.</em></h1>
+      <p class="hero-sub">A bedroom built the way Japan has always done it — closer to the floor, lighter on the room, and easier to breathe in. Three pieces, one quiet philosophy.</p>
+      <div class="rating-strip">
+        <div class="rating-chip">
+          <span class="stars">★★★★★</span>
+          <span class="label"><b>4.6</b> · 1,457 ratings — Tatami Mattress</span>
+        </div>
+        <div class="rating-chip">
+          <span class="stars">★★★★★</span>
+          <span class="label"><b>4.5</b> · 525 ratings — Slatted Bed Frame</span>
+        </div>
+        <div class="rating-chip">
+          <span class="stars">★★★★☆</span>
+          <span class="label"><b>4.3</b> · 49 ratings — Coffee Table</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="bedroom-scene.jpg" alt="Illustrated Japanese-style tatami bedroom with a low wooden bed frame, cherry blossoms, and a small wooden coffee table">
+  </div>
+</section>
+
+<div class="grain dark"></div>
+
+<section class="philosophy">
+  <div class="wrap phil-inner">
+    <div class="phil-mark"></div>
+    <div class="phil-text">
+      <div class="section-label">The Idea</div>
+      <h2>Ma — the space you leave empty is part of the room.</h2>
+      <p>Japanese interiors are built around emptiness as much as furniture. A floor bed, a low table, a woven mat — each piece sits close to the ground so the room itself stays open.</p>
+      <p>This collection brings that same idea into an American bedroom: less furniture standing between you and the room, more room to actually live in.</p>
+    </div>
+  </div>
+</section>
+
+<div class="grain"></div>
+
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">The Collection</div>
+      <h2>Three pieces. One quiet room.</h2>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-visual">
+          <img src="bed-frame.jpg" alt="EMOOR OSMOS wood slatted floor bed frame, made in Japan">
+        </div>
+        <div class="product-body">
+          <div class="product-name">EMOOR OSMOS<br>Slatted Floor Bed Frame</div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.5 · 525 ratings</div>
+          <div class="product-price">from $259.99</div>
+          <a class="product-cta" href="https://amzn.to/4fQE0n2" target="_blank" rel="noopener">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <img src="tatami-mattress.jpg" alt="FULI Japanese tatami mattress woven from igusa rush grass, tri-fold design">
+        </div>
+        <div class="product-body">
+          <div class="product-name">FULI Japanese<br>Tatami Mattress (Igusa)</div>
+          <div class="product-rating"><span class="stars">★★★★★</span> 4.6 · 1,457 ratings</div>
+          <div class="product-price">from $418.00</div>
+          <a class="product-cta" href="https://amzn.to/45fs1e4" target="_blank" rel="noopener">Shop on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <img src="coffee-table.jpg" alt="EMOOR wooden small coffee table with storage drawer">
+        </div>
+        <div class="product-body">
+          <div class="product-name">EMOOR Wooden<br>Small Coffee Table</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span> 4.3 · 49 ratings</div>
+          <div class="product-price">$169.99</div>
+          <a class="product-cta" href="https://amzn.to/4fMfULB" target="_blank" rel="noopener">Shop on Amazon →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <div class="section-label">How It Fits Together</div>
+    <h2>Layer it the way a Japanese room is built — from the floor up.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Start with the slats</h3>
+        <p>The OSMOS bed frame keeps your mattress just off the floor, letting air move underneath so nothing traps moisture overnight.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Add the weave</h3>
+        <p>The FULI tatami mattress folds in three, so it's as easy to air out or store as it is to sleep on — igusa rush grass keeps it cool through summer.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Keep the table low</h3>
+        <p>A floor-height coffee table finishes the room without raising the eye line — the whole space still reads as open.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="review">
+  <div class="wrap">
+    <span class="stars">★★★★★</span>
+    <blockquote>"My bedroom finally feels like it breathes. I didn't expect a floor bed to change how the whole room feels this much."</blockquote>
+    <div class="review-meta">— Verified Amazon Customer</div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-inner">
+    <h2>Build the room, one piece at a time.</h2>
+    <p>Free Prime shipping on all three, with the flexibility to start with just the bed frame or mattress and add the table later.</p>
+    <div class="final-ctas">
+      <a class="primary" href="https://amzn.to/45fs1e4" target="_blank" rel="noopener">Shop the Mattress →</a>
+      <a href="https://amzn.to/4fQE0n2" target="_blank" rel="noopener">Shop the Bed Frame</a>
+      <a href="https://amzn.to/4fMfULB" target="_blank" rel="noopener">Shop the Table</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  As an Amazon Associate I earn from qualifying purchases.
+</footer>
+
+</body>
+</html>
